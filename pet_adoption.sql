@@ -5,6 +5,8 @@
 -- 作者: 三文鱼小组 / 落地指导
 -- =============================================================
 
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS pet_adoption;
 CREATE DATABASE pet_adoption DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE pet_adoption;
@@ -575,3 +577,8 @@ VALUES
 ('PET-2026-001', '橘座', 1, '中华田园猫', 1, 2, '亲人粘人，已断奶，会用猫砂', 2, 1, 1, '健康，已驱虫', NOW(), NOW()),
 ('PET-2026-002', '旺财', 2, '柯基', 1, 1, '活泼好动，适合有院子的家庭', 2, 0, 1, '健康', NOW(), NOW()),
 ('PET-2026-003', '奶糖', 1, '加菲猫', 2, 3, '安静温顺，年纪较大', 5, 1, 1, '轻微牙结石', NOW(), NOW());
+
+-- 演示素材仅用于示例数据，实际待领养动物请上传实拍照片。
+UPDATE pet SET photo = '/static/img/demo-cat-orange.jpg' WHERE pet_no = 'PET-2026-001' AND (photo IS NULL OR photo = '');
+UPDATE pet SET photo = '/static/img/demo-corgi.jpg' WHERE pet_no = 'PET-2026-002' AND (photo IS NULL OR photo = '');
+UPDATE pet SET photo = '/static/img/demo-persian.jpg' WHERE pet_no = 'PET-2026-003' AND (photo IS NULL OR photo = '');

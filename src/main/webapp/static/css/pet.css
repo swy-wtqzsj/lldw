@@ -1,0 +1,8 @@
+.pet-page-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:12px 0 26px;padding:30px 34px;background:#e8eee8;border-radius:18px}
+.pet-eyebrow{display:block;color:#b77143;font-size:13px;font-weight:700;letter-spacing:.1em;margin-bottom:8px}
+.pet-page-heading h1{font-size:32px;font-weight:700;margin:0 0 8px;color:#2b5145}.pet-page-heading p{color:#62746b;margin:0}.pet-count{color:#2b5145;font-size:14px;white-space:nowrap}
+.pet-card-photo{height:220px;position:relative;overflow:hidden;background:#f0e9da}.pet-card-photo img{width:100%;height:100%;object-fit:cover;transition:transform .25s}.card:hover .pet-card-photo img{transform:scale(1.035)}
+.pet-demo-label{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);color:#52685d;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:600}
+.pet-detail-photo{position:relative;overflow:hidden;border-radius:15px;background:#f0e9da}.pet-detail-photo>img{width:100%;max-height:450px;aspect-ratio:4/3;object-fit:cover}
+.pet-thumbnails{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:4px}.pet-thumbnails button{width:84px;height:68px;flex:none;border:2px solid transparent;border-radius:9px;padding:0;overflow:hidden;background:#fff}.pet-thumbnails button.is-selected,.pet-thumbnails button:hover{border-color:#547b73}.pet-thumbnails img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.pet-page-heading{display:block;padding:24px}.pet-page-heading h1{font-size:27px}.pet-count{display:block;margin-top:15px}.pet-card-photo{height:240px}}

@@ -14,7 +14,7 @@
         .form-group { margin-bottom: 20px; }
         .btn-login { width: 100%; }
     </style>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css?v=20261130">
 </head>
 <body>
 <div class="container">

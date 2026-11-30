@@ -1,12 +1,15 @@
-﻿<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>领养中心 - 流浪猫狗救助系统</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css?v=20261130">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/pet.css">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -39,7 +42,7 @@
 </nav>
 
 <div class="container mt-4">
-    <h3>领养中心</h3>
+    <div class="pet-page-heading"><div><span class="pet-eyebrow">等待一个温暖的家</span><h1>遇见你的新伙伴</h1><p>看看正在等待领养的猫狗，找到适合彼此的陪伴。</p></div><span class="pet-count">当前共有 ${pageInfo.total} 位伙伴</span></div>
 
     <!-- 筛选栏 -->
     <div class="card mb-4">
@@ -97,9 +100,9 @@
         <c:forEach var="pet" items="${petList}">
             <div class="col-md-4 mb-4">
                 <div class="card h-100">
-                    <img src="${pageContext.request.contextPath}${empty pet.photo ? '/static/img/default.svg' : pet.photo}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="${pet.petName}" onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/static/img/default.svg'">
+                    <div class="pet-card-photo"><img src="${pageContext.request.contextPath}${empty pet.photo ? '/static/img/default.svg' : pet.photo}" class="card-img-top" alt="${pet.petName}" loading="lazy" onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/static/img/default.svg'"><c:if test="${fn:startsWith(pet.photo, '/static/img/demo-')}"><span class="pet-demo-label">演示照片</span></c:if></div>
                     <div class="card-body">
-                        <h5 class="card-title">${pet.petName}</h5>
+                        <h5 class="card-title">${pet.petName} <small class="text-muted">${pet.adoptStatusText}</small></h5>
                         <p class="card-text">
                             ${pet.speciesText} | ${pet.breed} | ${pet.genderText} | ${pet.ageStageText}<br>
                             <small class="text-muted">${pet.neuteredText} | ${pet.vaccinatedText}</small>

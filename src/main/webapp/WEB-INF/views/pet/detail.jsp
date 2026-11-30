@@ -1,13 +1,16 @@
-﻿<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${pet.petName} - 宠物详情</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css?v=20261130">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/pet.css">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -28,7 +31,8 @@
 <div class="container mt-4">
     <div class="row">
         <div class="col-md-6">
-            <img src="${pageContext.request.contextPath}${empty pet.photo ? '/static/img/default.svg' : pet.photo}" class="img-fluid rounded" alt="${pet.petName}" onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/static/img/default.svg'">
+            <div class="pet-detail-photo"><img id="petMainPhoto" src="${pageContext.request.contextPath}${empty pet.photo ? '/static/img/default.svg' : pet.photo}" class="img-fluid rounded" alt="${pet.petName}" onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/static/img/default.svg'"><c:if test="${fn:startsWith(pet.photo, '/static/img/demo-')}"><span class="pet-demo-label">演示照片</span></c:if></div>
+            <c:if test="${not empty pet.photos}"><div class="pet-thumbnails" aria-label="更多宠物照片"><button type="button" class="is-selected" data-photo="${pageContext.request.contextPath}${pet.photo}" aria-label="查看封面照片"><img src="${pageContext.request.contextPath}${pet.photo}" alt="${pet.petName}封面"></button><c:forEach var="photoPath" items="${fn:split(pet.photos, ',')}"><button type="button" data-photo="${pageContext.request.contextPath}${photoPath}" aria-label="查看另一张照片"><img src="${pageContext.request.contextPath}${photoPath}" alt="${pet.petName}的更多照片" loading="lazy"></button></c:forEach></div></c:if>
         </div>
         <div class="col-md-6">
             <h2>${pet.petName}</h2>
@@ -74,7 +78,7 @@
                 <p>${pet.description}</p>
             </c:if>
 
-            <c:if test="${pet.adoptStatus == 2}">
+            <c:if test="${pet.adoptStatus == 2 or pet.adoptStatus == 5}">
                 <c:choose>
                     <c:when test="${not empty sessionScope.loginUser}">
                         <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#applyModal">
@@ -86,7 +90,7 @@
                     </c:otherwise>
                 </c:choose>
             </c:if>
-            <c:if test="${pet.adoptStatus != 2}">
+            <c:if test="${pet.adoptStatus != 2 and pet.adoptStatus != 5}">
                 <button class="btn btn-secondary btn-lg" disabled>当前不可领养</button>
             </c:if>
         </div>
@@ -172,5 +176,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="${pageContext.request.contextPath}/static/js/pet-gallery.js" defer></script>
 </body>
 </html>

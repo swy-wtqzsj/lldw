@@ -3,6 +3,7 @@ package com.salmon.pet.controller;
 import com.salmon.pet.entity.LostPet;
 import com.salmon.pet.entity.User;
 import com.salmon.pet.service.LostPetService;
+import com.salmon.pet.utils.UploadStorage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,15 +12,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
-import java.io.File;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
-import java.util.Arrays;
 import java.util.Date;
-import java.util.List;
-import java.util.UUID;
 
 /**
  * 前台寻宠启事控制器
@@ -27,9 +23,6 @@ import java.util.UUID;
 @Controller
 @RequestMapping("/lost")
 public class LostPetController {
-
-    private static final List<String> ALLOWED_EXT =
-            Arrays.asList("jpg", "jpeg", "png", "gif", "webp");
 
     @Autowired
     private LostPetService lostPetService;
@@ -87,8 +80,7 @@ public class LostPetController {
                        @RequestParam String contact,
                        @RequestParam(required = false) String reward,
                        @RequestParam(value = "photoFile", required = false) MultipartFile photoFile,
-                       HttpSession session,
-                       HttpServletRequest request) {
+                       HttpSession session) {
         User loginUser = (User) session.getAttribute("loginUser");
         if (loginUser == null) {
             return "redirect:/login";
@@ -111,7 +103,7 @@ public class LostPetController {
         lostPet.setReward(parseReward(reward));
 
         if (photoFile != null && !photoFile.isEmpty()) {
-            String photo = savePhoto(photoFile, request);
+            String photo = savePhoto(photoFile);
             if (photo == null) {
                 session.setAttribute("lostMsg", "照片格式不支持，仅限 jpg/jpeg/png/gif/webp");
                 return "redirect:/lost/publish";
@@ -199,29 +191,9 @@ public class LostPetController {
     /**
      * 保存照片，返回相对路径；格式不合法返回 null
      */
-    private String savePhoto(MultipartFile file, HttpServletRequest request) {
-        String original = file.getOriginalFilename();
-        String ext = "";
-        if (original != null && original.contains(".")) {
-            ext = original.substring(original.lastIndexOf('.') + 1).toLowerCase();
-        }
-        if (!ALLOWED_EXT.contains(ext)) {
-            return null;
-        }
-        String contentType = file.getContentType();
-        if (contentType == null || !contentType.startsWith("image/")) {
-            return null;
-        }
+    private String savePhoto(MultipartFile file) {
         try {
-            String relativeDir = "/static/uploads";
-            String realDir = request.getServletContext().getRealPath(relativeDir);
-            File dir = new File(realDir);
-            if (!dir.exists() && !dir.mkdirs()) {
-                return null;
-            }
-            String fileName = "lost_" + UUID.randomUUID().toString().replace("-", "") + "." + ext;
-            file.transferTo(new File(dir, fileName));
-            return relativeDir + "/" + fileName;
+            return UploadStorage.saveImage(file, "lost_");
         } catch (Exception e) {
             return null;
         }

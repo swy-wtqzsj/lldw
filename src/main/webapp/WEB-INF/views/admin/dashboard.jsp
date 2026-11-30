@@ -92,8 +92,17 @@
         .bg-warm2 { background: #e9c46a; }
         .bg-warm3 { background: #e76f51; }
         .bg-warm4 { background: #b08968; }
+        .todo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        .todo-grid a { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid #e8dfd3; border-radius: 9px; color: #43645d; text-decoration: none; font-size: 14px; }
+        .todo-grid a:hover { background: #f4f8f3; border-color: #87a99f; }
+        .todo-grid strong { color: #2b332f; }
+        .trend-row { display: grid; grid-template-columns: 78px 1fr 35px; align-items: center; gap: 12px; margin: 13px 0; font-size: 13px; color: #56675e; }
+        .trend-track { height: 13px; border-radius: 20px; background: #ecf1ea; overflow: hidden; }
+        .trend-bar { height: 100%; border-radius: 20px; background: #6f948b; }
+        @media (max-width: 900px) { .sidebar { width: 195px; } .main { margin-left: 195px; } }
+        @media (max-width: 650px) { .sidebar { position: static; width: 100%; max-height: 190px; overflow-y: auto; } .main { margin-left: 0; } .todo-grid { grid-template-columns: 1fr; } }
     </style>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css?v=20261130">
 </head>
 <body>
 
@@ -252,16 +261,25 @@
             <div class="stat-card">
                 <h5>待办事项</h5>
                 <hr>
-                <p class="text-muted mb-1">待审核领养：${stats.adoption_pending} 条</p>
-                <p class="text-muted mb-1">待审核求助：${stats.help_pending} 条</p>
-                <p class="text-muted mb-1">待审核退养：${stats.return_pending} 条</p>
-                <p class="text-muted mb-1">待处理举报：${stats.report_pending} 条</p>
-                <p class="text-muted mb-1">待认证证书：${stats.cert_pending} 条</p>
-                <p class="text-muted mb-1">待审核寻宠：${stats.lost_pending} 条</p>
-                <p class="text-muted mb-1">待复核申诉：${stats.appeal_pending} 条</p>
-                <p class="text-muted mb-0">待审核工时：${stats.sign_audit_pending} 条</p>
+                <div class="todo-grid">
+                    <a href="${pageContext.request.contextPath}/admin/pet/adoption_list">待审核领养 <strong>${stats.adoption_pending} 条 →</strong></a>
+                    <a href="${pageContext.request.contextPath}/admin/help/list">待审核求助 <strong>${stats.help_pending} 条 →</strong></a>
+                    <a href="${pageContext.request.contextPath}/admin/pet/return_list">待审核退养 <strong>${stats.return_pending} 条 →</strong></a>
+                    <a href="${pageContext.request.contextPath}/admin/report/list">待处理举报 <strong>${stats.report_pending} 条 →</strong></a>
+                    <a href="${pageContext.request.contextPath}/admin/cert/list">待认证证书 <strong>${stats.cert_pending} 条 →</strong></a>
+                    <a href="${pageContext.request.contextPath}/admin/lost/list">待审核寻宠 <strong>${stats.lost_pending} 条 →</strong></a>
+                    <a href="${pageContext.request.contextPath}/admin/appeal/list">待复核申诉 <strong>${stats.appeal_pending} 条 →</strong></a>
+                    <a href="${pageContext.request.contextPath}/admin/sign/list">待审核工时 <strong>${stats.sign_audit_pending} 条 →</strong></a>
+                </div>
             </div>
         </div>
+    </div>
+    <div class="stat-card" role="img" aria-label="最近六个月每月审核通过的领养数量">
+        <h5>近六个月领养趋势</h5>
+        <p class="text-muted">按领养申请审核通过的月份统计</p>
+        <c:forEach var="month" items="${adoptionTrend}">
+            <div class="trend-row"><span>${month.month}</span><div class="trend-track"><div class="trend-bar" style="width:${month.barPercent}%"></div></div><strong>${month.total}</strong></div>
+        </c:forEach>
     </div>
 </div>
 

@@ -26,4 +26,14 @@
             (SELECT COUNT(*) FROM material_record WHERE usage_desc LIKE '物资捐赠%') AS donate_total
     </select>
 
+    <select id="selectAdoptionTrend" resultType="map">
+        SELECT DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL months.n MONTH), '%Y-%m') AS month,
+               COUNT(a.adopt_id) AS total
+        FROM (SELECT 0 AS n UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5) months
+        LEFT JOIN adoption a ON a.status = 2
+             AND DATE_FORMAT(a.audit_time, '%Y-%m') = DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL months.n MONTH), '%Y-%m')
+        GROUP BY months.n
+        ORDER BY months.n DESC
+    </select>
+
 </mapper>
