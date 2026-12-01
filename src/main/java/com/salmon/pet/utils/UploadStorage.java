@@ -16,6 +16,10 @@ public final class UploadStorage {
     private UploadStorage() { }
 
     public static File directory() {
+        String property = System.getProperty("pet.adoption.upload.dir");
+        if (property != null && !property.trim().isEmpty()) {
+            return new File(property.trim()).getAbsoluteFile();
+        }
         String configured = System.getenv("PET_ADOPTION_UPLOAD_DIR");
         if (configured != null && !configured.trim().isEmpty()) {
             return new File(configured.trim()).getAbsoluteFile();

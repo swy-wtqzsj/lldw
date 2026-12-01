@@ -79,7 +79,7 @@ LIB_DIR=/path/to/WEB-INF/lib ./build-local.sh
 # 把 target/pet-adoption.war 放到 Tomcat 的 webapps 目录下
 ```
 
-管理员在宠物编辑页可上传封面和多张照片。上传文件保存在系统用户目录的 `pet-adoption/uploads` 中，重新部署 WAR 不会删除；也可通过环境变量 `PET_ADOPTION_UPLOAD_DIR` 指定位置。部署前旧版若在 Tomcat 的 `webapps/pet-adoption/static/uploads` 中已有文件，请先复制到新目录。
+管理员在宠物编辑页可上传封面和多张照片。上传文件保存在系统用户目录的 `pet-adoption/uploads` 中，重新部署 WAR 不会删除；也可通过环境变量 `PET_ADOPTION_UPLOAD_DIR` 或 JVM 参数 `-Dpet.adoption.upload.dir=...` 指定位置。部署前旧版若在 Tomcat 的 `webapps/pet-adoption/static/uploads` 中已有文件，请先复制到新目录。
 
 已登录的领养用户可在回访和退养表单直接上传照片。上传接口会检查文件扩展名、MIME 类型和图片文件头；每张图片上限 5 MB。
 
