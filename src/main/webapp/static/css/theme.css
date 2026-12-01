@@ -409,3 +409,27 @@ a:focus {
     padding-left: 10px;
     padding-right: 10px;
 }
+
+/* 多数前后台页面使用 Bootstrap 的折叠导航，但没有配套菜单按钮。
+   小屏时直接展示可换行的导航，避免入口消失。 */
+@media (max-width: 991.98px) {
+    .navbar .navbar-collapse.collapse:not(.show) {
+        display: block !important;
+    }
+    .navbar .navbar-collapse {
+        width: 100%;
+        flex-basis: 100%;
+    }
+    .navbar .navbar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2px 8px;
+        margin: 8px 0 0;
+    }
+    .navbar .navbar-nav .nav-link {
+        padding: 6px 8px;
+    }
+    .navbar .container {
+        flex-wrap: wrap;
+    }
+}

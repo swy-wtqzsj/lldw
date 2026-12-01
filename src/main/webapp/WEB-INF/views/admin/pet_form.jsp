@@ -1,12 +1,14 @@
-﻿<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${empty pet ? '新增宠物' : '编辑宠物'}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css?v=20261130">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -63,11 +65,22 @@
             </div>
             <div class="col-md-6">
                 <label class="form-label">封面照片</label>
-                <input type="text" id="photo" name="photo" class="form-control" value="${pet.photo}">
+                <input type="text" id="photo" name="photo" class="form-control" value="${pet.photo}" placeholder="上传后自动填写图片路径">
                 <input type="file" accept="image/*" class="form-control mt-2" onchange="uploadImage(this,'photo','photoPreview')">
                 <img id="photoPreview" class="mt-2 rounded" style="max-height: 120px; display: ${empty pet.photo ? 'none' : 'block'};"
                      src="${pageContext.request.contextPath}${empty pet.photo ? '/static/img/default.svg' : pet.photo}" alt="预览">
+                <div class="form-text">请上传真实待领养动物的照片；示例图仅供演示。</div>
             </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="galleryFiles">更多照片</label>
+            <input type="hidden" id="photos" name="photos" value="${pet.photos}">
+            <input type="file" id="galleryFiles" accept="image/*" multiple class="form-control" onchange="uploadGalleryImages(this,'photos','galleryPreview')">
+            <div id="galleryPreview" class="d-flex flex-wrap gap-2 mt-2">
+                <c:if test="${not empty pet.photos}"><c:forEach var="photoPath" items="${fn:split(pet.photos, ',')}"><img src="${pageContext.request.contextPath}${photoPath}" class="rounded" style="width:100px;height:80px;object-fit:cover" alt="更多照片"></c:forEach></c:if>
+            </div>
+            <div class="form-text">可一次选择多张，每张不超过 5 MB。</div>
         </div>
 
         <div class="row mb-3">
@@ -115,6 +128,6 @@
     </form>
 </div>
 <script>window.APP_CTX = '${pageContext.request.contextPath}';</script>
-<script src="${pageContext.request.contextPath}/static/js/upload.js"></script>
+<script src="${pageContext.request.contextPath}/static/js/upload.js?v=20261130"></script>
 </body>
 </html>

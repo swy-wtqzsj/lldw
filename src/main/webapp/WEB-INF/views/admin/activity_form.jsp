@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <title>${empty activity ? '新增活动' : '编辑活动'} - 后台</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css?v=20261130">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -87,6 +87,6 @@
     </form>
 </div>
 <script>window.APP_CTX = '${pageContext.request.contextPath}';</script>
-<script src="${pageContext.request.contextPath}/static/js/upload.js"></script>
+<script src="${pageContext.request.contextPath}/static/js/upload.js?v=20261130"></script>
 </body>
 </html>

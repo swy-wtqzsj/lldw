@@ -1,4 +1,4 @@
-﻿<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <title>宠物管理 - 后台</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css?v=20261130">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -38,6 +38,7 @@
             <tr>
                 <th>ID</th>
                 <th>编号</th>
+                <th>照片</th>
                 <th>名称</th>
                 <th>种类</th>
                 <th>品种</th>
@@ -51,6 +52,7 @@
                 <tr>
                     <td>${pet.petId}</td>
                     <td>${pet.petNo}</td>
+                    <td><img src="${pageContext.request.contextPath}${empty pet.photo ? '/static/img/default.svg' : pet.photo}" width="64" height="48" style="object-fit:cover;border-radius:7px" alt="${pet.petName}" onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/static/img/default.svg'"></td>
                     <td>${pet.petName}</td>
                     <td>${pet.speciesText}</td>
                     <td>${pet.breed}</td>

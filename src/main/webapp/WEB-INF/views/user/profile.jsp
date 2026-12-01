@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <title>个人中心 - 流浪猫狗救助系统</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/theme.css?v=20261130">
 </head>
 <body>
 <nav class="navbar navbar-default">

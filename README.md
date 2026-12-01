@@ -28,6 +28,7 @@
 
 ### 后台管理端
 - 数据看板（含待审核寻宠、待复核申诉等待办统计）
+- 待办事项可直接跳转到对应审核页面；近六个月领养趋势图
 - 用户管理、管理员管理、志愿者审核
 - 宠物管理、领养审核、回访/退养管理
 - 求助管理、求助响应管理、评论管理
@@ -57,6 +58,7 @@ CREATE DATABASE pet_adoption CHARACTER SET utf8mb4;
 > 数据库脚本统一为根目录 `pet_adoption.sql`，已包含志愿者认证表、A组举报记录表、处罚申诉字段，
 > 以及 C 组补齐的 `volunteer_sign`（志愿签到/工时）表；`sql/` 下的重复脚本已移除。
 > 三人请导入**同一份最终脚本**，不要各导各的。
+> 已有数据库不要重跑 `pet_adoption.sql`，因为它会删除并重建整个数据库。只需在 MySQL Workbench 中执行 `db/migrations/2026-11-30-demo-pet-photos.sql`，给未上传照片的示例宠物补图；此操作不会覆盖真实照片。
 
 > **安全加固说明**：JSP 输出全局 HTML 转义防 XSS、密码重置图形验证码（`/captcha.jpg`）、
 > PBKDF2 加盐密码存储（旧 MD5 在登录成功时自动升级）、登录失败锁定（5 次锁 15 分钟）、友好错误页。
@@ -77,6 +79,12 @@ LIB_DIR=/path/to/WEB-INF/lib ./build-local.sh
 # 把 target/pet-adoption.war 放到 Tomcat 的 webapps 目录下
 ```
 
+管理员在宠物编辑页可上传封面和多张照片。上传文件保存在系统用户目录的 `pet-adoption/uploads` 中，重新部署 WAR 不会删除；也可通过环境变量 `PET_ADOPTION_UPLOAD_DIR` 或 JVM 参数 `-Dpet.adoption.upload.dir=...` 指定位置。部署前旧版若在 Tomcat 的 `webapps/pet-adoption/static/uploads` 中已有文件，请先复制到新目录。
+
+已登录的领养用户可在回访和退养表单直接上传照片。上传接口会检查文件扩展名、MIME 类型和图片文件头；每张图片上限 5 MB。
+
+演示宠物使用项目内的三张 AI 生成照片，仅用于界面展示；实际领养信息应替换为对应动物的实拍照片。
+
 > 本机无 MySQL / Tomcat 时，可只做编译自检：`build-local.sh` 会输出 class 数与 war 产物。
 > 已验证：120 个 Java 全部编译通过（0 错误），字节码 major 52（Java 8）。
 
@@ -86,6 +94,8 @@ LIB_DIR=/path/to/WEB-INF/lib ./build-local.sh
 ### 4. 访问
 - 前台：http://localhost:8080/pet-adoption/
 - 后台：http://localhost:8080/pet-adoption/admin/dashboard
+
+> 若 8080 被其他服务占用，请把 Tomcat 的 HTTP Connector 改为 8081；当前这台电脑的访问地址为 http://localhost:8081/pet-adoption/ 。
 - C 组新增前台入口：`/sign/list`、`/material/list`
 - C 组新增后台入口：`/admin/sign/list`、`/admin/sign/stats`
 
